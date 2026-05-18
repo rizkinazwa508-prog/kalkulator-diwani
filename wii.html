@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalkulator Biru Langit</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#38bdf8,#7dd3fc,#bae6fd);
+}
+
+.kalkulator{
+    width:350px;
+    padding:22px;
+    border-radius:25px;
+    background:rgba(255,255,255,0.18);
+    backdrop-filter:blur(10px);
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+.judul{
+    text-align:center;
+    color:white;
+    font-size:28px;
+    font-weight:bold;
+    margin-bottom:18px;
+}
+
+#display{
+    width:100%;
+    height:80px;
+    border:none;
+    outline:none;
+    border-radius:18px;
+    padding:15px;
+    margin-bottom:20px;
+    font-size:32px;
+    text-align:right;
+    background:#f0f9ff;
+    color:#0f172a;
+    box-shadow: inset 0 3px 8px rgba(0,0,0,0.1);
+}
+
+.tombol{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+}
+
+button{
+    height:68px;
+    border:none;
+    border-radius:18px;
+    font-size:22px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.2s;
+    color:white;
+    background:#38bdf8;
+    box-shadow:0 5px 12px rgba(0,0,0,0.15);
+}
+
+button:hover{
+    transform:scale(1.05);
+    background:#0284c7;
+}
+
+.operator{
+    background:#0ea5e9;
+}
+
+.sama{
+    background:#2563eb;
+}
+
+.clear{
+    background:#ef4444;
+}
+
+.nol{
+    grid-column:span 2;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="kalkulator">
+
+    <div class="judul">☁ Kalkulator Diwani</div>
+
+    <input type="text" id="display" readonly>
+
+    <div class="tombol">
+
+        <button class="clear" onclick="clearDisplay()">C</button>
+        <button class="operator" onclick="appendValue('%')">%</button>
+        <button class="operator" onclick="appendValue('/')">÷</button>
+        <button class="operator" onclick="appendValue('*')">×</button>
+
+        <button onclick="appendValue('7')">7</button>
+        <button onclick="appendValue('8')">8</button>
+        <button onclick="appendValue('9')">9</button>
+        <button class="operator" onclick="appendValue('-')">−</button>
+
+        <button onclick="appendValue('4')">4</button>
+        <button onclick="appendValue('5')">5</button>
+        <button onclick="appendValue('6')">6</button>
+        <button class="operator" onclick="appendValue('+')">+</button>
+
+        <button onclick="appendValue('1')">1</button>
+        <button onclick="appendValue('2')">2</button>
+        <button onclick="appendValue('3')">3</button>
+        <button class="sama" onclick="hitung()">=</button>
+
+        <button class="nol" onclick="appendValue('0')">0</button>
+        <button onclick="appendValue('.')">.</button>
+
+    </div>
+
+</div>
+
+<script>
+
+const display = document.getElementById("display");
+
+function appendValue(value){
+    display.value += value;
+}
+
+function clearDisplay(){
+    display.value = "";
+}
+
+function hitung(){
+
+    try{
+
+        let hasil = display.value;
+
+        // persen jadi desimal
+        hasil = hasil.replace(/(\d+(\.\d+)?)%/g,
+        function(match, number){
+            return parseFloat(number) / 100;
+        });
+
+        let total = eval(hasil);
+
+        display.value = total;
+
+        // langsung hilang otomatis saat dipencet lagi
+        display.dataset.reset = "true";
+
+    }catch{
+
+        display.value = "Error";
+        display.dataset.reset = "true";
+
+    }
+
+}
+
+// otomatis kosong kalau pencet angka lagi
+document.querySelectorAll("button").forEach(button=>{
+
+    button.addEventListener("click",()=>{
+
+        if(
+            display.dataset.reset === "true" &&
+            !isNaN(button.innerText)
+        ){
+
+            display.value = "";
+            display.dataset.reset = "false";
+
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
